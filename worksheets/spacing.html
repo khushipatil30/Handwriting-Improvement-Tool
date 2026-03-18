@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spacing Practice Worksheet</title>
+
+    <style>
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .line-box {
+            margin-bottom: 40px;
+        }
+
+        /* The sample text user will trace */
+        .sample-text {
+            font-size: 40px;
+            color: #999;           
+            opacity: 0.4;          
+            margin-bottom: 10px;
+            user-select: none;     
+        }
+
+        
+        .writing-line {
+            width: 100%;
+            height: 50px;
+            border-bottom: 2px solid #000;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Spacing Practice Worksheet</h1>
+<p>Practice keeping equal space between letters and words.</p>
+
+{% for item in ["A thirsty crow found a pitcher with water, but the water level was too low for him to reach.", "Thinking hard, he picked up pebbles one by one and dropped them into the pitcher. Slowly,", "the water rose, and the crow drank his fill. He flew away, chirping, “When you think", "creatively, you can overcome any challenge.”"] %}
+<div class="line-box">
+    <div class="sample-text">{{ item }}</div>
+    <div class="writing-line"></div>
+</div>
+{% endfor %}
+
+</body>
+</html>

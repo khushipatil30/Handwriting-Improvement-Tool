@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2 style="color: #0e3c7e;">Upload Your Handwriting Sample</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label style="color: #0e3c7e;">Select Language:</label>
+<select name="language">
+    <option value="english">English</option>
+    <option value="devanagari">Hindi / Marathi (Devanagari)</option>
+</select>
+<br><br>
+
+<label>Enter the word you wrote:</label>
+<input type="text" name="word" placeholder="Example: Hello" required>
+
+    <input type="file" name="file" accept="image/*" required>
+    <br><br>
+    <button type="submit">Analyze</button>
+</form>
+
+{% endblock %}

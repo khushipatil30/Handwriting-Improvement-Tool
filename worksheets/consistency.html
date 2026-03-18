@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Consistency Practice Worksheet</title>
+
+    <style>
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .line-box {
+            margin-bottom: 40px;
+        }
+
+        /* The sample text user will trace */
+        .sample-text {
+            font-size: 40px;
+            color: #999;           
+            opacity: 0.4;          
+            margin-bottom: 10px;
+            user-select: none;     
+        }
+
+       
+        .writing-line {
+            width: 100%;
+            height: 50px;
+            border-bottom: 2px solid #000;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Consistency Practice Worksheet</h1>
+<p>Practice writing letters at the same height and style.</p>
+
+{% for item in ["A mighty lion once caught a tiny mouse and was about to eat him. The mouse begged for", "mercy, promising to help the lion one day. The lion laughed but let him go, thinking a small", "mouse could never help a king. Later, the lion was trapped in a hunter’s net and roared in", "despair. The little mouse heard him and chewed through the ropes, setting the lion free."] %}
+<div class="line-box">
+    <div class="sample-text">{{ item }}</div>
+    <div class="writing-line"></div>
+</div>
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Neatness Practice Worksheet</title>
+
+    <style>
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .line-box {
+            margin-bottom: 40px;
+        }
+
+        /* The sample text user will trace */
+        .sample-text {
+            font-size: 40px;
+            color: #999;           
+            opacity: 0.4;          
+            margin-bottom: 10px;
+            user-select: none;     
+        }
+
+        
+        .writing-line {
+            width: 100%;
+            height: 50px;
+            border-bottom: 2px solid #000;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Neatness Practice Worksheet</h1>
+<p>Practice writing neatly by tracing and following the lines bellow.</p>
+
+{% for item in ["A boastful hare challenged a tortoise to a race, sure he would win. The hare dashed ahead ", "and, feeling confident, took a nap. Meanwhile, the tortoise kept a steady pace and", "eventually crossed the finish line. The hare woke up too late and lost the race. The tortoise", "smiled and said, “Slow and steady truly does win the race.”"] %}
+<div class="line-box">
+    <div class="sample-text">{{ item }}</div>
+    <div class="writing-line"></div>
+</div>
+{% endfor %}
+
+</body>
+</html>

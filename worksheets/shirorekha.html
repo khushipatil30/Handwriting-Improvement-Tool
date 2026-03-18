@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>शिरोरेखा अभ्यास</title>
+
+    <style>
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .line-box {
+            margin-bottom: 40px;
+        }
+
+        /* The sample text user will trace */
+        .sample-text {
+            font-size: 40px;
+            color: #999;           
+            opacity: 0.4;          
+            margin-bottom: 10px;
+            user-select: none;     
+        }
+
+       
+        .writing-line {
+            width: 100%;
+            height: 50px;
+            border-bottom: 2px solid #000;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>शिरोरेखा अभ्यास</h1>
+<p>सभी अक्षरों की शीर्ष-रेखा (headline) एक समान रखें।</p>
+
+{% for item in ["धर्म ,  थकान ,  भोजन ,  आकाश ,  क्षमा , किताब , नमस्ते  भारत  ,  कमल  , नगर ", "सच्ची मेहनत हमेशा रंग लाती है।"] %}
+<div class="line-box">
+    <div class="sample-text">{{ item }}</div>
+    <div class="writing-line"></div>
+</div>
+{% endfor %}
+
+</body>
+</html>

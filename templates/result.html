@@ -1,0 +1,224 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Handwriting Analysis Result</h2>
+
+<!-- Original Image -->
+<h3>Original Image:</h3>
+<img src="/{{ image_path }}" width="400">
+
+<!-- Processed Image -->
+<h3>Processed Image:</h3>
+<img src="/{{ processed_image }}" width="400">
+
+<!-- Letter Detection -->
+<h3>AI Letter Detection</h3>
+<img src="{{ url_for('static', filename='uploads/' + letters_image) }}" width="500">
+
+<h3>AI Letter Dectection</h3>
+<details class="info-toggle">
+<summary>ⓘ What does this mean?</summary>
+<p>
+Each green box represents a detected character.
+This helps analyze letter size and spacing.
+Consistent letter sizes improve handwriting readability.
+</p>
+</details>
+
+<!-- Handwring Heatmap Detection -->
+ <h3>AI Handwriting Heatmap</h3>
+<img src="{{ url_for('static', filename='uploads/' + heatmap_image) }}" width="500">
+
+<h3>AI Handwriting Heatmap</h3>
+<details class="info-toggle">
+<summary>ⓘ What does this mean?</summary>
+<p>
+The heatmap shows areas where strokes are dense or irregular.
+Red areas indicate messy or heavy strokes.
+Blue areas indicate cleaner handwriting.
+</p>
+</details>
+
+<!-- Baseline Detection -->
+<h3>AI Baseline Analysis</h3>
+<img src="{{ url_for('static', filename='uploads/' + baseline_image) }}" width="500">
+
+<h3>AI Baseline Analysis</h3>
+<details class="info-toggle">
+<summary>ⓘ What does this mean?</summary>
+<p>
+The red lines represent the writing baseline.
+Good handwriting keeps letters aligned along a straight baseline.
+If letters move above or below it, writing becomes uneven.
+</p>
+</details>
+
+<!-- Weak Handwriting Detection -->
+<h3>AI Weak Handwriting Detection</h3>
+<img src="{{ url_for('static', filename='uploads/' + weak_image) }}" width="500">
+
+<h3>AI Weak Handwring Detection</h3>
+<details class="info-toggle">
+<summary>ⓘ What does this mean?</summary>
+<p>
+Red boxes highlight areas where handwriting may be inconsistent
+or messy. These areas may need improvement in spacing,
+letter formation, or stroke control.
+</p>
+</details>
+
+
+<!-- Extracted Features -->
+{% if lang == 'english' %}
+<h3>Extracted Features:</h3>
+<ul>
+    <li>Slant Angle: {{ features.slant_angle }}°</li>
+    <li>Stroke Thickness: {{ features.stroke_thickness }}</li>
+    <li>Average Letter Height: {{ features.avg_letter_height }}</li>
+    <li>Average Word Spacing: {{ features.avg_spacing }}</li>
+</ul>
+{% endif %}
+
+<h3>AI Handwriting Quality</h3>
+<p>{{ quality_prediction }}</p>
+
+<h3>Similarity to Ideal Writing</h3>
+<p>{{ similarity_score }}%</p>
+
+<!-- AI Scores -->
+{% if lang == 'english' %}
+<h3>AI Scores:</h3>
+<ul>
+    <li>Neatness: {{ scores.neatness }}%</li>
+    <li>Spacing: {{ scores.spacing }}%</li>
+    <li>Consistency: {{ scores.consistency }}%</li>
+    <li><strong>Overall Score: {{ scores.overall }}%</strong></li>
+</ul>
+{% endif %}
+
+{% if lang == 'devanagari' %}
+<h3>Devanagari Handwriting Analysis</h3>
+<ul>
+    <li>Shirorekha Strength: {{ scores.shirorekha }}%</li>
+    <li>Matra Clarity Score: {{ scores.matra }}%</li>
+    <li>Letter Height Consistency: {{ scores.consistency }}%</li>
+    <li><b>Overall Handwriting Score: {{ scores.overall }}%</b></li>
+</ul>
+{% endif %}
+
+<h3>Feedback:</h3>
+<ul>
+    {% for fb in feedback %}
+    <li>{{ fb }}</li>
+    {% endfor %}
+</ul>
+
+
+<!-- Chart Visualization -->
+<h3>Score Visualization</h3>
+
+<canvas id="scoreChart" width="400" height="250"></canvas>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const ctx = document.getElementById('scoreChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Neatness', 'Spacing', 'Consistency', 'Overall'],
+            datasets: [{
+                label: 'Handwriting Score (%)',
+                data: [
+                    {{ scores['neatness'] }},
+                    {{ scores['spacing'] }},
+                    {{ scores['consistency'] }},
+                    {{ scores['overall'] }}
+                ],
+                backgroundColor: [
+                    "rgba(0, 0, 0, 0.7)",
+                    "rgba(0, 0, 0, 0.7)",
+                    "rgba(0, 0, 0, 0.7)",
+                    "rgba(0, 0, 0, 0.7)"
+                ],
+                borderColor: "black",
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+
+<!-- ✅ PDF BUTTON (Correct Version) -->
+{% if report_id %}
+<br><br>
+<a href="{{ url_for('download_report', report_id=report_id) }}"
+   style="padding: 10px 20px; 
+          background: black; 
+          color: white; 
+          text-decoration: none; 
+          border-radius: 5px;">
+   Download PDF Report
+</a>
+{% endif %}
+
+<br><br>
+
+<!--Worksheets -->
+<h3>Practice Worksheets</h3>
+<p>Download recommended worksheets based on your weak areas:</p>
+
+{% if lang == 'english' %}
+
+    {% if scores['neatness'] < 60 %}
+    <a href="/worksheet/neatness" class="btn btn-primary">Neatness Worksheet</a><br><br>
+    {% endif %}
+
+<br>
+
+    {% if scores['spacing'] < 60 %}
+    <a href="/worksheet/spacing" class="btn btn-primary">Spacing Worksheet</a><br><br>
+    {% endif %}
+
+<br>
+
+    {% if scores['consistency'] < 60 %}
+    <a href="/worksheet/consistency" class="btn btn-primary">Consistency Worksheet</a><br><br>
+    {% endif %}
+
+{% endif %}
+<br>
+
+{% if lang == 'devanagari' %}
+
+    {% if scores['shirorekha'] < 60 %}
+    <a href="/worksheet/devanagari/shirorekha" class="btn btn-primary">शिरोरेखा अभ्यास (Shirorekha Practice) Worksheet</a><br><br>
+    {% endif %}
+    {% if scores['matra'] < 60 %}
+    <a href="/worksheet/devanagari/matra" class="btn btn-primary">मात्रा अभ्यास (Matra Practice) Worksheet</a><br><br>
+    {% endif %}
+
+    {% if scores['samanta'] < 60 %}
+    <a href="/worksheet/devanagari/samanta" class="btn btn-primary">समानता (Consistency) Worksheet</a><br><br>
+    {% endif %}
+
+<br>
+{% endif %}
+
+<!-- Upload again button -->
+<a class="btn" href="{{ url_for('upload_file') }}">Upload Another Sample</a>
+
+
+{% endblock %}
